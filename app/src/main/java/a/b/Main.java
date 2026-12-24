@@ -10,7 +10,8 @@ import android.widget.*;
 public class Main extends Activity {
 
     TextView tv(String t, int s, int c) {
-        TextView v = new TextView(this);
+        TextView v = 
+        new TextView(this);
         v.setText(t);
         v.setTextSize(s);
         v.setTextColor(c);
