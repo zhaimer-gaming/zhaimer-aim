@@ -16,25 +16,17 @@ public class Main extends Activity {
         v.setTextColor(c);
         v.setTypeface(Typeface.DEFAULT_BOLD);
         v.setGravity(Gravity.CENTER);
-        v.setPadding(20, 14, 20, 14);
+        v.setPadding(20, 18, 20, 18);
         return v;
     }
 
-    Button btn(String t, int bg) {
+    Button btn(String t) {
         Button b = new Button(this);
         b.setText(t);
-        b.setTextSize(22);
-        b.setTextColor(Color.WHITE);
-        b.setTypeface(Typeface.DEFAULT_BOLD);
-        android.graphics.drawable.GradientDrawable g =
-            new android.graphics.drawable.GradientDrawable();
-        g.setColor(bg);
-        g.setCornerRadius(45);
-        g.setStroke(3, Color.rgb(255, 210, 0));
-        b.setBackground(g);
+        b.setTextSize(24);
         LinearLayout.LayoutParams p =
-            new LinearLayout.LayoutParams(-1, 165);
-        p.setMargins(45, 22, 45, 22);
+            new LinearLayout.LayoutParams(-1, 170);
+        p.setMargins(40, 25, 40, 25);
         b.setLayoutParams(p);
         return b;
     }
@@ -44,7 +36,7 @@ public class Main extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
         root.setBackgroundColor(Color.BLACK);
-        root.setPadding(30, 70, 30, 50);
+        root.setPadding(30, 80, 30, 50);
         ScrollView sc = new ScrollView(this);
         sc.addView(root);
         setContentView(sc);
@@ -53,23 +45,26 @@ public class Main extends Activity {
 
     void home() {
         LinearLayout root = screen();
-        root.addView(tv("🐯", 90, Color.WHITE));
-        root.addView(tv("Z", 70, Color.rgb(255, 210, 0)));
-        root.addView(tv("زهايمر", 48, Color.WHITE));
-        root.addView(tv("ZHAIMER GAMING", 22, Color.rgb(255, 210, 0)));
+        root.addView(tv("Z", 80, Color.YELLOW));
+        root.addView(tv("زهايمر", 50, Color.WHITE));
+        root.addView(tv("ZHAIMER GAMING", 22, Color.YELLOW));
         root.addView(tv("تعديل حساسية كلوز مواجهة", 30, Color.WHITE));
 
-        Button enter = btn("دخول", Color.rgb(190, 0, 0));
-        enter.setOnClickListener(v -> choose());
+        Button enter = btn("دخول");
+        enter.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { choose(); }
+        });
         root.addView(enter);
 
-        Button tik = btn("صفحتي على TikTok", Color.rgb(25, 25, 25));
-        tik.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.tiktok.com/@xi0il7")));
-            } catch (Exception e) {
-                Toast.makeText(this, "ما انفتح التيك توك", Toast.LENGTH_LONG).show();
+        Button tik = btn("صفحتي على TikTok");
+        tik.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://www.tiktok.com/@xi0il7")));
+                } catch (Exception e) {
+                    Toast.makeText(Main.this, "ما انفتح التيك توك", Toast.LENGTH_LONG).show();
+                }
             }
         });
         root.addView(tik);
@@ -77,33 +72,41 @@ public class Main extends Activity {
 
     void choose() {
         LinearLayout root = screen();
-        root.addView(tv("زهايمر", 42, Color.WHITE));
-        root.addView(tv("اختار نوع المواجهة", 30, Color.rgb(255, 210, 0)));
+        root.addView(tv("زهايمر", 44, Color.WHITE));
+        root.addView(tv("اختار نوع المواجهة", 30, Color.YELLOW));
 
-        Button close = btn("كلوز مواجهة قريبة", Color.rgb(190, 0, 0));
-        close.setOnClickListener(v -> mode("كلوز مواجهة قريبة"));
+        Button close = btn("كلوز مواجهة قريبة");
+        close.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { mode("كلوز مواجهة قريبة"); }
+        });
         root.addView(close);
 
-        Button far = btn("مواجهة بعيدة", Color.rgb(20, 70, 160));
-        far.setOnClickListener(v -> mode("مواجهة بعيدة"));
+        Button far = btn("مواجهة بعيدة");
+        far.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { mode("مواجهة بعيدة"); }
+        });
         root.addView(far);
 
-        Button back = btn("رجوع", Color.rgb(45, 45, 45));
-        back.setOnClickListener(v -> home());
+        Button back = btn("رجوع");
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { home(); }
+        });
         root.addView(back);
     }
 
     void mode(String name) {
         LinearLayout root = screen();
-        root.addView(tv(name, 36, Color.rgb(255, 210, 0)));
-        root.addView(tv("هنا راح نخلي إدخال حساسيتك الحالية\nوتشغيل مربع الفحص فوق اللعبة", 24, Color.WHITE));
+        root.addView(tv(name, 36, Color.YELLOW));
+        root.addView(tv("هنا نخلي إدخال حساسيتك الحالية وتشغيل مربع الفحص", 24, Color.WHITE));
 
-        Button back = btn("رجوع", Color.rgb(45, 45, 45));
-        back.setOnClickListener(v -> choose());
+        Button back = btn("رجوع");
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { choose(); }
+        });
         root.addView(back);
     }
 
-    protected void onCreate(Bundle s) {
+    public void onCreate(Bundle s) {
         super.onCreate(s);
         home();
     }
