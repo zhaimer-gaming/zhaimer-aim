@@ -3,7 +3,7 @@ android {
     namespace 'a.b'
     compileSdk 34
     defaultConfig {
-        applicationId 'a.b'
+       applicationId 'com.zhaimer.aim'
         minSdk 26
         targetSdk 34
         versionCode 1
